@@ -1,0 +1,77 @@
+/* CONFIGURAÇÃO GERAL (Reset simples) */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0; /* Remove margens brancas chatas do navegador */
+    background-color: #fce4ec; /* Um fundo rosinha claro pra dar cara de fofoca */
+}
+
+/* ESTILO DO CABEÇALHO */
+header {
+    background-color: #ff4081; /* Rosa choque */
+    color: white;
+    text-align: center; /* Centraliza o texto (Aula 2/5) */
+    padding: 20px;
+}
+
+/* ESTILO DO MENU (NAV) */
+.menu {
+    background-color: #333;
+    text-align: center;
+    padding: 10px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none; /* Tira o sublinhado do link */
+    margin: 0 15px; /* Espaço entre os links */
+    font-weight: bold;
+}
+
+/* AULA 06: EFEITO HOVER (Passar o mouse) */
+.menu a:hover {
+    color: #ff4081; /* O link fica rosa quando passa o mouse */
+}
+
+/* AULA 07: O GRANDE LAYOUT DE COLUNAS */
+/* Aqui está a mágica: 100% / 3 colunas = 33% para cada */
+.coluna {
+    width: 30%; /* 30% para sobrar espaço para margem */
+    float: left; /* Manda ficar uma ao lado da outra */
+    margin: 1.5%; /* Espacinho entre elas */
+    background-color: white; /* Fundo branco do cartão */
+    padding: 10px;
+    box-sizing: border-box; /* Garante que o padding não aumente o tamanho da caixa */
+    text-align: center; /* Centraliza tudo dentro do cartão */
+    border-radius: 10px; /* Borda arredondada (estilo moderno) */
+}
+
+/* CORES ESPECÍFICAS PARA CADA TIPO DE NOTÍCIA */
+/* Aula 05: Seletores Específicos */
+.fofocas h2 {
+    color: #e91e63; /* Rosa escuro */
+}
+
+.esportes h2 {
+    color: #2196f3; /* Azul */
+}
+
+.cidade h2 {
+    color: #9c27b0; /* Roxo */
+}
+
+/* Imagens responsivas (Para não estourar o tamanho do cartão) */
+img {
+    width: 100%; /* A imagem ocupa 100% da largura da coluna dela */
+    height: auto;
+    border-radius: 5px;
+}
+
+/* RODAPÉ */
+footer {
+    clear: both; /* IMPORTANTE: Limpa a bagunça do "float" das colunas */
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+}
