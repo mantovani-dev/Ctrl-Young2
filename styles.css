@@ -1,77 +1,162 @@
-/* CONFIGURAÇÃO GERAL (Reset simples) */
-body {
-    font-family: 'Arial', sans-serif;
-    margin: 0; /* Remove margens brancas chatas do navegador */
-    background-color: #fce4ec; /* Um fundo rosinha claro pra dar cara de fofoca */
+/* Importação de fontes externas: utilizamos o Google Fonts para buscar estilos de fonte que desejamos, e importamos eles aqui através do "GetEmbedCode" */
+@import url('https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&family=Playwrite+NL:wght@100..400&display=swap');
+
+/* O asterisco é chamado de Seletor universal. Isso porque ele seleciona TODOS os elementos presentes no nosso arquivo. Sendo assim, toda a estilização que estiver dentro dele,
+vai ser aplicada a todos os elementos do documento. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;    
+    font-family: 'Dosis', sans-serif;
+    /* Lembre do contexto box model: ele é uma "caixa" que envolve todos os elementos HTML.
+    Cada caixa tem quatro partes: conteúdo (o que está dentro da caixa), preenchimento (padding), borda (border) e margem (margin). */
 }
 
-/* ESTILO DO CABEÇALHO */
 header {
-    background-color: #ff4081; /* Rosa choque */
+    background-color: #f39c12;
+    padding: 15px 40px;
+    border-radius: 10px; /* A propriedade "border-radius" é usada para arredondar os cantos */
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.3); /* Adiciona uma sombra ao redor do header para dar um efeito de profundidade */
     color: white;
-    text-align: center; /* Centraliza o texto (Aula 2/5) */
+    text-transform: uppercase; /* Transforma o texto em letras maiúsculas */
+    letter-spacing: 2px; /* A propriedade "letter-spacing" é usada para controlar o espaçamento entre as letras. Neste caso, estamos aumentando o espaçamento para dar um efeito mais estilizado ao título. */
+}
+
+body {
+    background-color: #2c3e50;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    /* RELEMBRANDO O CONCEITO DISPLAY: essa propriedade vai ser responsável por definir o tipo de exibição de um elemento.
+    O tipo externo define a forma como os elementos são exibidos no documento. O tipo interno define como os elementos filhos são dispostos dentro de um elemento pai.
+    Os principais valores do display:
+    'flex': ativa o Flexbox, que permite uma distribuição mais flexível dos elementos dentro de um container;
+    'block': o elemento ocupa toda a largura disponível, iniciando em uma nova linha;
+    'inline': o elemento é exibido como um elemento inline, ou seja, dentro da mesma linha de texto;
+    'inline-block': o elemento é exibido como um bloco, mas dentro da mesma linha de texto;
+    'grid': ativa o CSS Grid, que permite criar layouts bidimensionais com linhas e colunas;
+    'none': o elemento não é exibido;
+
+    FLEXBOX: é um modelo de layout unidimensional que organiza os elementos em uma linha ou coluna. Ele é ativado com 'display: flex' e oferece propriedades
+    para controlar a direção, alinhamento, espaçamento e ordem dos elementos dentro do container flexível. O Flexbox é especialmente útil para criar layouts
+    responsivos e adaptáveis, facilitando a distribuição de espaço entre os itens e o alinhamento deles dentro do container.
+    flex-direction: define a direção dos itens dentro do container flexível. Os valores comuns são 'row' (padrão, itens organizados em linha),
+    'column' (itens organizados em coluna), 'row-reverse' (itens organizados em linha, mas na ordem inversa) e 'column-reverse' (itens organizados em coluna, mas na ordem inversa).
+    'justify-content': controla o alinhamento dos itens ao longo do eixo principal (horizontal para 'row' e vertical para 'column').
+    Os valores comuns são 'flex-start' (alinhamento no início do container), 'flex-end' (alinhamento no final do container), 'center' (alinhamento centralizado),
+    'space-between' (espaçamento igual entre os itens) e 'space-around' (espaçamento igual ao redor dos itens).
+    'align-items': controla o alinhamento dos itens ao longo do eixo transversal (vertical para 'row' e horizontal para 'column').
+    */
+}
+
+.ficha-rpg {
+    background-color: white;
+    width: 80%;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 10px 50px rgba(0, 0, 0, 0.5); /* Adiciona uma sombra à caixa. O padrão é espessura da linha (0px) + direção da sombra (10px) + cor (rgba 0, 0, 0, 0.5) */
+}
+
+/* Usamos a vírgula entre elementos para conseguir estilizar os dois ao mesmo tempo, da mesma forma.
+No nosso caso, as classes ".dados-basicos" e ".atributos" são estilizadas juntas, pois fazem parte do mesmo formulário. É uma boa prática estilizá-las juntas, pois
+além de evitar criar código redundante, ajuda a padronizar os estilos. */
+.dados-basicos, .atributos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* O grid é um modelo de layout bidimensional que permite organizar elementos em linhas e colunas. Ele é especialmente útil para criar layouts complexos e responsivos.
+    Usamos o grid-template-columns para especificar o tamanho das colunas e quantas colunas terão. No nosso caso criamos 2 colunas, pois fracionamos em dois "1fr".
+    Ou seja, as duas colunas terão uma fração do espaço em que elas estão inseridas. Se fossemos colocar mais um campo ao lado, poderíamos colocar mais um "1fr", no caso
+    iria repartir o espaço para caber as 3, e assim por diante. */
+    gap: 20px; /* A propriedade "gap" é usada para definir o espaçamento entre os itens do grid. Definimos o um espaçamento de 20px entre os campos de entrada de dados. */
     padding: 20px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+
+    /* Queremos estilizar o h2, mas apenas dentro do nosso formulário, então não precisamos estilizá-lo globalmente. Podemos chamar o elemento h2 dentro da nossa classe
+    ".dados-basicos" e ".atributos". Estamos basicamente dizendo assim: css, aplique esse estilo em todo h2 que estiver dentro dessas classes. */
+    h2 {
+        grid-column: 1 / -1;
+        color: #2980b9;
+        text-align: center;
+    }
+
+    /* Estilização dos rótulos dentro da seção especificada. */
+    label {
+        font-size: 18px; /* Tamanho da fonte */
+        font-weight: bold; /* Peso da fonte, ou seja, a espessura. O valor "bold" é equivalente a 700. Os valores comuns são: normal (400), bold (700), bolder (mais pesado que o pai) e lighter (mais leve que o pai). */
+        margin-bottom: 5px;
+    }
+
+    /* Estilização das entradas de dados dentro da seção especificada. */
+    input {
+        width: 100%;
+        height: 40px;
+        border: 2px dotted #bdc3c7;
+        border-radius: 5px;
+        font-size: 16px;
+        padding-left: 10px;
+    }
 }
 
-/* ESTILO DO MENU (NAV) */
-.menu {
-    background-color: #333;
-    text-align: center;
-    padding: 10px;
+/* Estilização da seção ".sobre" */
+.sobre {
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+
+    /* Estilização do elemento h2 que estiver dentro da classe ".sobre" */
+    h2 {
+        color: #2980b9;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    label {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+    textarea {
+        width: 100%;
+        border: 2px dotted #bdc3c7;
+        border-radius: 5px;
+        padding: 10px;
+        font-size: 16px;
+        font-family: Playwrite NL, serif;
+        resize: vertical;
+    }
 }
 
-.menu a {
-    color: white;
-    text-decoration: none; /* Tira o sublinhado do link */
-    margin: 0 15px; /* Espaço entre os links */
-    font-weight: bold;
-}
-
-/* AULA 06: EFEITO HOVER (Passar o mouse) */
-.menu a:hover {
-    color: #ff4081; /* O link fica rosa quando passa o mouse */
-}
-
-/* AULA 07: O GRANDE LAYOUT DE COLUNAS */
-/* Aqui está a mágica: 100% / 3 colunas = 33% para cada */
-.coluna {
-    width: 30%; /* 30% para sobrar espaço para margem */
-    float: left; /* Manda ficar uma ao lado da outra */
-    margin: 1.5%; /* Espacinho entre elas */
-    background-color: white; /* Fundo branco do cartão */
-    padding: 10px;
-    box-sizing: border-box; /* Garante que o padding não aumente o tamanho da caixa */
-    text-align: center; /* Centraliza tudo dentro do cartão */
-    border-radius: 10px; /* Borda arredondada (estilo moderno) */
-}
-
-/* CORES ESPECÍFICAS PARA CADA TIPO DE NOTÍCIA */
-/* Aula 05: Seletores Específicos */
-.fofocas h2 {
-    color: #e91e63; /* Rosa escuro */
-}
-
-.esportes h2 {
-    color: #2196f3; /* Azul */
-}
-
-.cidade h2 {
-    color: #9c27b0; /* Roxo */
-}
-
-/* Imagens responsivas (Para não estourar o tamanho do cartão) */
-img {
-    width: 100%; /* A imagem ocupa 100% da largura da coluna dela */
-    height: auto;
-    border-radius: 5px;
-}
-
-/* RODAPÉ */
-footer {
-    clear: both; /* IMPORTANTE: Limpa a bagunça do "float" das colunas */
-    background-color: #333;
-    color: white;
-    text-align: center;
-    padding: 10px;
+/* Estilizando o botão */
+.area-botao {
+    display: flex;
+    justify-content: center;
     margin-top: 20px;
+
+    button {
+        background-color: #27ae60;
+        color: white;
+        font-size: 20px;
+        border-radius: 8px;
+        border: none;
+        padding: 15px 40px;
+        cursor: pointer; /* A propriedade "cursor" é usada para definir o tipo de cursor que será exibido quando o mouse estiver sobre o elemento. O valor "pointer" é 
+        comumente usado para indicar que o elemento é clicável, como um botão. */
+        transition: all 0.3s ease;
+        /* A propriedade "transition" é usada para definir a duração e o tipo de transição que ocorrerá quando um elemento mudar de estado.
+        No nosso caso, estamos dizendo que todas as propriedades (all) devem ter uma transição suave (ease) que dura 0.3 segundos (0.3s).
+        Isso significa que quando o usuário passar o mouse sobre o botão, as mudanças de estilo ocorrerão de forma suave e gradual, em vez de acontecerem instantaneamente. */
+    }
+
+    /* O elemento button está recebendo o padrão "hover", que é uma pseud-classe, usada para selecionar elementos quando passarmos o mouse sobre ele.
+    Pode ser usado em todos elementos (links, textos, parágrafos) além de botões. */
+    button:hover {
+        background-color: #2ecc71; /* Mudança de cor do botão quando o mouse estiver sobre ele. */
+        transform: scale(1.05) /* A propriedade "transform" é usada para aplicar transformações a um elemento, como rotação, escala, translação, etc. No nosso caso, estamos usando a função "scale" para aumentar o tamanho do botão em 5% (1.05) quando o mouse estiver sobre ele. */
+    }
 }

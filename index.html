@@ -1,58 +1,113 @@
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>Blog do Leo Dias</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Ficha do Jogador</title>
 </head>
 
 <body>
+  <!-- Nosso header guarda apenas o título do nosso formulário -->
+  <header>
+    <h1>Ficha do Personagem</h1>
+  </header>
 
-    <header>
-        <h1>💣 Blog do Leo Dias 💣</h1>
-        <h3>O melhor blog de fofoca do Brasil</h3>
-    </header>
+  <!-- A nossa section "ficha-rpg" é o container principal do nosso formulário. Ele é o container do formulário completo. -->
+  <section class="ficha-rpg">
 
-    <nav class="menu">
-        <a href="#">Home</a>
-        <a href="#">Bombásticas</a>
-        <a href="#">Polêmicas</a>
-        <a href="#">Contato</a>
-    </nav>
+    <!-- A seção "dados-basicos" é um container específico dentro do nosso formulário, responsável por guardar os dados básicos do personagem. -->
+    <section class="dados-basicos">
+      <h2>Dados Básicos</h2>
+      <!-- As divs dentro da seção "dados-basicos" são responsáveis por organizar os campos de entrada de dados, como o nome do jogador e a classe do personagem.
+      Cada div agrupa um rótulo (label) e um campo de entrada (input) para facilitar a leitura e a organização visual do formulário. -->
+      <div>
+        <label>Nome do jogador:</label>
+        <input type="text" placeholder="Ex: Gandalf, Link">
+      </div>
+      <div>
+        <label>Classe:</label>
+        <input type="text" placeholder="Mago, Guerreiro, Elfo...">
+      </div>
+    </section>
 
-    <div class="conteudo-principal">
+    <!-- A seção "atributos" é outro container que agrupa os dados de atributos do personagem dentro do nosso formulário. -->
+    <section class="atributos">
+      <h2>Atributos</h2>
+      <div>
+        <label>Força:</label>
+        <input type="number" placeholder="De 1 a 2000">
+      </div>
+      <div>
+        <label>Agilidade:</label>
+        <input type="number" placeholder="De 1 a 2000">
+      </div>
+      <div>
+        <label>Magia:</label>
+        <input type="number" placeholder="De 1 a 2000">
+      </div>
+      <div>
+        <label>Defesa:</label>
+        <input type="number" placeholder="De 1 a 2000">
+      </div>
+    </section>
 
-        <div class="coluna fofocas">
-            <h2>Babado Forte!</h2>
-            <img src="https://via.placeholder.com/150" alt="Foto Fofoca">
-            <p>
-                Vini Jr e Virginia vão ter um bebê? Descubra a verdade sobre o pequeno Zé Felipe Jr.
-            </p>
-            <a href="#">Ler mais...</a>
-        </div>
+    <section class="sobre">
+      <h2>Sobre o Herói</h2>
+      <div>
+        <!-- Aqui temos nosso rótulo (label) Biografia, onde adicionamos um <br> (quebra de linha, pula obrigatoriamente uma linha),
+        e inserimos o <textarea>, que é um campo de entrada de texto mais longo. -->
+        <label>Biografia:</label>
+        <br> <textarea rows="4" cols="50" placeholder="Conte a história do seu personagem..."></textarea>
+      </div>
 
-        <div class="coluna esportes">
-            <h2>Mundo da Bola</h2>
-            <img src="https://via.placeholder.com/150" alt="Foto Esporte">
-            <p>CR7 ou Messi? A polêmica continua! Quem é o verdadeiro GOAT?</p>
-            <br>
-            <a href="#">Ler mais...</a>
-        </div>
+      <!-- Aqui definimos o botão para salvamento da ficha -->
+      <div class="area-botao">
+        <button>Salvar Ficha</button>
+      </div>
+    </section>
 
-        <div class="coluna cidade">
-            <h2>Plantão Cidade</h2>
-            <img src="https://via.placeholder.com/150" alt="Foto Cidade">
-            <p>São Bento campeão! Veja a festa da torcida na cidade.</p>
-            <br>
-            <a href="#">Ler mais...</a>
-        </div>
-
-    </div>
-
-    <footer>
-        <p>Blog do Leo Dias © 2024 - Cuidado com o que você lê!</p>
-    </footer>
-
+  </section>
 </body>
+
 </html>
+
+<!-- PARA SABER MAIS SOBRE O USO DE LABELS, INPUTS E TEXTAREAS:
+ Na aula de hoje, aprendemos sobre os elementos de formulário, como labels, inputs e textareas. Esses elementos são essenciais para criar formulários interativos e
+ coletar informações dos usuários.
+ Existem vários tipos de inputs, hoje utilizamos apenas o tipo "text" para campos de texto e "number" para campos numéricos, mas existem muitos outros tipos, como
+ "email", "password", "checkbox", "radio", entre outros, cada um com suas próprias características e usos específicos. O uso correto desses elementos é fundamental
+ para garantir uma boa experiência do usuário e a coleta eficiente de dados.
+
+ Teste no seu navegador e veja como os diferentes tipos de inputs se comportam. Experimente criar um formulário mais complexo utilizando outros tipos de inputs
+ para entender melhor suas funcionalidades. Veja abaixo:
+ <input type="email" placeholder="Digite seu email"> - Campo para entrada de email, que pode validar o formato do email inserido.
+ <input type="password" placeholder="Digite sua senha"> - Campo para entrada de senha, onde os caracteres digitados são ocultados.
+ <input type="checkbox"> Aceito os termos de uso - Campo de seleção para aceitar termos ou condições.
+ <input type="radio" name="genero" value="masculino"> Masculino - Campo de seleção para escolher uma opção entre várias, onde apenas uma pode ser selecionada (neste caso, gênero).
+ <input type="date"> - Campo para seleção de data, onde o usuário pode escolher uma data específica a partir de um calendário.
+ <input type="radio" name="genero" value="feminino"> Feminino - Outro campo de seleção para escolher o gênero feminino. Note que ambos os campos de rádio compartilham o mesmo nome ("genero"), o que permite que apenas uma opção seja selecionada.
+ <input type="submit" value="Enviar"> - Botão para enviar o formulário, que pode ser usado para processar os dados inseridos pelo usuário.
+ <textarea rows="4" cols="50" placeholder="Digite sua mensagem..."></textarea> - Campo de texto para entrada de mensagens ou comentários mais longos, onde o usuário pode digitar várias linhas de texto.
+ <input type="file"> - Campo para upload de arquivos, onde o usuário pode selecionar um arquivo do seu dispositivo para enviar.
+ <input type="color"> - Campo para seleção de cor, onde o usuário pode escolher uma cor a partir de um seletor de cores.
+ <input type="range" min="0" max="100"> - Campo para seleção de um valor dentro de um intervalo, onde o usuário pode arrastar um controle deslizante para escolher um valor entre 0 e 100.
+ <input type="url" placeholder="Digite a URL do seu site"> - Campo para entrada de URL, que pode validar o formato da URL inserida.
+ <input type="tel" placeholder="Digite seu número de telefone"> - Campo para entrada de número de telefone, que pode validar o formato do número inserido.
+ <input type="search" placeholder="Pesquisar..."> - Campo para entrada de texto de pesquisa, onde o usuário pode digitar uma consulta de pesquisa.
+
+ <input list="browsers" name="browser" placeholder="Escolha seu navegador">
+ <datalist id="browsers">
+   <option value="Google Chrome">
+   <option value="Mozilla Firefox">
+   <option value="Microsoft Edge">
+   <option value="Safari">
+   <option value="Opera">
+  </datalist> - Campo de entrada de texto com uma lista de opções predefinidas, onde o usuário pode escolher uma opção da lista ou digitar uma nova opção.
+
+
+ Tente utilizar alguns desses campos de entrada em seus próprios formulários para entender melhor suas funcionalidades e como eles podem ser usados para coletar
+ diferentes tipos de informações dos usuários. Lembrem-se: o importante não é decorar, é entender o propósito de cada tipo de input e como eles podem ser aplicados.
+ E não se esqueça dos rótulos (labels).
+-->
