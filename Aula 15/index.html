@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
   <title>Ficha do Jogador</title>
 </head>
 
@@ -24,11 +25,11 @@
       Cada div agrupa um rótulo (label) e um campo de entrada (input) para facilitar a leitura e a organização visual do formulário. -->
       <div>
         <label>Nome do jogador:</label>
-        <input type="text" placeholder="Ex: Gandalf, Link">
+        <input id="nome" type="text" placeholder="Ex: Gandalf, Link">
       </div>
       <div>
         <label>Classe:</label>
-        <input type="text" placeholder="Mago, Guerreiro, Elfo...">
+        <input id="classe" type="text" placeholder="Mago, Guerreiro, Elfo...">
       </div>
     </section>
 
@@ -37,19 +38,19 @@
       <h2>Atributos</h2>
       <div>
         <label>Força:</label>
-        <input type="number" placeholder="De 1 a 2000">
+        <input id="forca" type="number" placeholder="De 1 a 2000">
       </div>
       <div>
         <label>Agilidade:</label>
-        <input type="number" placeholder="De 1 a 2000">
+        <input id="agilidade" type="number" placeholder="De 1 a 2000">
       </div>
       <div>
         <label>Magia:</label>
-        <input type="number" placeholder="De 1 a 2000">
+        <input id="magia" type="number" placeholder="De 1 a 2000">
       </div>
       <div>
         <label>Defesa:</label>
-        <input type="number" placeholder="De 1 a 2000">
+        <input id="defesa" type="number" placeholder="De 1 a 2000">
       </div>
     </section>
 
@@ -59,16 +60,16 @@
         <!-- Aqui temos nosso rótulo (label) Biografia, onde adicionamos um <br> (quebra de linha, pula obrigatoriamente uma linha),
         e inserimos o <textarea>, que é um campo de entrada de texto mais longo. -->
         <label>Biografia:</label>
-        <br> <textarea rows="4" cols="50" placeholder="Conte a história do seu personagem..."></textarea>
+        <br> <textarea id="bio" rows="4" cols="50" placeholder="Conte a história do seu personagem..."></textarea>
       </div>
 
       <!-- Aqui definimos o botão para salvamento da ficha -->
       <div class="area-botao">
-        <button>Salvar Ficha</button>
+        <button onclick="salvar()">Salvar Ficha</button>
       </div>
     </section>
-
   </section>
+  <p id="resultado"></p>
 </body>
 
 </html>

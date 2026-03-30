@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Arena de Batalha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>⚔️ Arena de Batalha</h1>
+
+  <div class="container">
+    
+    <textarea id="entrada" placeholder="Cole aqui o texto do personagem..."></textarea>
+
+    <div>
+      <button onclick="adicionarPersonagem()">Adicionar</button>
+      <button onclick="lutar()" class="btn-lutar">🔥 Lutar</button>
+      <button onclick="resetar()" class="btn-reset">Resetar</button>
+    </div>
+
+    <div class="arena">
+      <div id="p1" class="card vazio">Aguardando...</div>
+
+      <div class="vs">VS</div>
+
+      <div id="p2" class="card vazio">Aguardando...</div>
+    </div>
+
+    <h2 id="resultado"></h2>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
